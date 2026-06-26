@@ -1,0 +1,993 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAYDE — Presencia Digital de Alto Impacto</title>
+    <!-- Google Fonts: Cormorant Garamond para títulos de lujo, Inter para lectura limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- Fundamentos de Diseño de Lujo (Silent Luxury) --- */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #181818;
+            --accent-gold: #c5a880;
+            --accent-gold-hover: #e0c9a6;
+            --text-main: #f5f5f5;
+            --text-muted: #8e8e93;
+            --border-fine: rgba(197, 168, 128, 0.15);
+            --border-light: rgba(255, 255, 255, 0.05);
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Tipografía y Títulos --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        p {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .gold-text {
+            color: var(--accent-gold);
+        }
+
+        /* --- Componentes Reutilizables --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header span {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--text-main);
+        }
+
+        /* Botones de Alta Costura */
+        .btn-premium {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--accent-gold);
+            padding: 1rem 2.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium:hover {
+            color: var(--bg-primary);
+            background: var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(197, 168, 128, 0.15);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            padding: 1rem 2.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* --- 1. Navegación Estilo Joyería --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.90);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            letter-spacing: 0.25em;
+            font-weight: 300;
+        }
+
+        .logo-sub {
+            font-family: var(--font-sans);
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: var(--accent-gold);
+            margin-top: 0.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- Hero Section Absoluta --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 90px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            line-height: 1.8;
+        }
+
+        /* --- 2. Servicios de Conversión Lineal --- */
+        .services {
+            padding: 100px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            background-color: var(--border-light); /* Crea las líneas divisorias finas */
+        }
+
+        .service-card {
+            background-color: var(--bg-secondary);
+            padding: 4.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            background-color: var(--bg-card);
+        }
+
+        .service-card .icon-num {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        /* --- 3. Planes de Inversión Estructurados --- */
+        .pricing {
+            padding: 120px 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            padding: 3.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .price-card.popular {
+            border-color: var(--accent-gold);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: 0;
+            right: 2.5rem;
+            transform: translateY(-50%);
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            padding: 0.4rem 1rem;
+            font-weight: 500;
+        }
+
+        .price-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-card .subtitle {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+        }
+
+        .price-card .cost {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 3.5rem;
+            flex-grow: 1;
+        }
+
+        .price-features li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .price-features li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+        }
+
+        .price-card .btn-premium, .price-card .btn-secondary {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* --- 4. Pasarela y Proceso Interactivo --- */
+        .checkout {
+            padding: 120px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .checkout-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            padding: 4rem;
+        }
+
+        /* Indicador de pasos minimalista */
+        .steps-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .steps-indicator::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--border-light);
+            z-index: 1;
+        }
+
+        .step-dot {
+            width: 30px;
+            height: 30px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            z-index: 2;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .step-dot.active {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(197, 168, 128, 0.2);
+        }
+
+        /* Formulario pasarela */
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .step-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.6rem;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.8rem 0;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        /* Selección de Paquete Visual */
+        .package-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .package-option {
+            border: 1px solid var(--border-light);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .package-option:hover, .package-option.selected {
+            border-color: var(--accent-gold);
+            background: rgba(197, 168, 128, 0.02);
+        }
+
+        .package-option input {
+            display: none;
+        }
+
+        /* Contenedores de Pago */
+        .payment-methods {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .paypal-placeholder-btn {
+            background: #ffc439;
+            color: #003087;
+            font-weight: bold;
+            padding: 0.9rem;
+            border-radius: 4px;
+            display: block;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            transition: opacity 0.2s;
+        }
+
+        .paypal-placeholder-btn:hover {
+            opacity: 0.9;
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+        }
+
+        .confidentiality-note {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* --- 5. Sección FAQ (Acordeón Minimalista) --- */
+        .faq {
+            padding: 120px 0;
+        }
+
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-light);
+            padding: 1.5rem 0;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+
+        .faq-trigger span {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .faq-content p {
+            padding-top: 1rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 200px;
+        }
+
+        .faq-item.active .faq-trigger span {
+            transform: rotate(45deg);
+        }
+
+        /* --- 6. Footer & Cierre de Marca --- */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-light);
+            padding: 5px 0 3rem 0;
+            text-align: center;
+        }
+
+        .footer-cta {
+            padding: 100px 0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .footer-cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-cta p {
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-phone {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            text-decoration: none;
+            margin-top: 3rem;
+            letter-spacing: 0.1em;
+            transition: var(--transition);
+        }
+
+        .contact-phone:hover {
+            color: var(--accent-gold-hover);
+        }
+
+        .footer-bottom {
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.2);
+        }
+
+        /* --- Adaptabilidad Móvil Fluida --- */
+        @media (max-width: 968px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .nav-links {
+                display: none; /* Simplificado para la demostración */
+            }
+            .checkout-wrapper {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVEGACIÓN -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-title">ZAYDE</span>
+                <span class="logo-sub">Presencia Digital</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#planes">Planes</a></li>
+                <li><a href="#contratacion">Proceso</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div>
+                <a href="#contratacion" class="btn-premium" style="padding: 0.6rem 1.5rem; font-size: 0.7rem;">Contratar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION ASPIRACIONAL -->
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Arquitectura Digital para Marcas de <span class="gold-text">Alto Legado</span></h1>
+            <p>Diseñamos y desarrollamos plataformas web exclusivas concebidas bajo la filosofía del lujo silencioso: sobriedad visual, velocidad implacable y conversión absoluta.</p>
+            <a href="#contratacion" class="btn-premium">Reservar Mi Sitio Web</a>
+        </div>
+    </section>
+
+    <!-- 2. SERVICIOS Y VALOR AGREGADO -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span>Soluciones Premium</span>
+                <h2>Ingeniería y Conversión Digital</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="icon-num">I</span>
+                    <h3>Velocidad Extrema de Carga</h3>
+                    <p>Optimización y refinamiento técnico de código de nivel superior para garantizar despliegues impecables en menos de 2 segundos de respuesta absoluta.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon-num">II</span>
+                    <h3>100% Adaptado a Móvil</h3>
+                    <p>Fluidez responsive sin fisuras. La experiencia visual se conserva elegante, interactiva y estricta en pantallas de cualquier dispositivo smartphone.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon-num">III</span>
+                    <h3>Arquitectura de Conversión</h3>
+                    <p>Ubicación estratégica y sutil de llamadas a la acción, estructuradas de forma orgánica para transformar visitas de alto nivel en clientes comerciales estables.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon-num">IV</span>
+                    <h3>Seguridad y Disponibilidad</h3>
+                    <p>Implementación rigurosa de certificados SSL avanzados, vinculados a infraestructuras de hosting premium con estabilidad fluida y blindaje continuo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PLANES DE INVERSIÓN -->
+    <section id="planes" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span>Transparencia Absoluta</span>
+                <h2>Niveles de Inversión Corporativa</h2>
+            </div>
+            <div class="pricing-grid">
+                <!-- STARTER -->
+                <div class="price-card">
+                    <h3>Starter</h3>
+                    <div class="subtitle">Presencia Sólida</div>
+                    <div class="cost">$4,999 <span style="font-size: 1rem; color: var(--text-muted);">MXN</span></div>
+                    <ul class="price-features">
+                        <li>Arquitectura de hasta 5 secciones</li>
+                        <li>Exposición comercial del negocio</li>
+                        <li>Catálogo de servicios y tarifas</li>
+                        <li>Canales directos (WhatsApp/Llamada)</li>
+                        <li>Mapa de ubicación interactivo</li>
+                        <li>Galería fotográfica profesional</li>
+                        <li>Estructura fluida responsive</li>
+                    </ul>
+                    <a href="#contratacion" class="btn-secondary" onclick="selectPackage('starter')">Seleccionar</a>
+                </div>
+                <!-- PRO -->
+                <div class="price-card popular">
+                    <div class="badge-popular">El Más Popular</div>
+                    <h3>Pro</h3>
+                    <div class="subtitle">Automatización 24/7</div>
+                    <div class="cost">$9,000 <span style="font-size: 1rem; color: var(--text-muted);">MXN</span></div>
+                    <ul class="price-features">
+                        <li>Todo lo incluido en el plan Starter</li>
+                        <li>Dominio internacional .com (12 meses)</li>
+                        <li>Sistema funcional de reservas o contacto</li>
+                        <li>Estrategia inicial de indexación SEO</li>
+                        <li>Hasta 8 secciones personalizadas</li>
+                        <li>Certificado SSL + Hosting alta velocidad</li>
+                        <li>Google Maps con módulo de reseñas</li>
+                    </ul>
+                    <a href="#contratacion" class="btn-premium" onclick="selectPackage('pro')">Adquirir Plan</a>
+                </div>
+                <!-- ELITE -->
+                <div class="price-card">
+                    <h3>Elite</h3>
+                    <div class="subtitle">Experiencia Inmersiva</div>
+                    <div class="cost">$15,000 <span style="font-size: 1rem; color: var(--text-muted);">MXN</span></div>
+                    <ul class="price-features">
+                        <li>Todo lo incluido en el plan Pro</li>
+                        <li>Micro-interacciones y animaciones finas</li>
+                        <li>Desarrollo completo de identidad de marca</li>
+                        <li>Hasta 12 secciones de diseño exclusivo</li>
+                        <li>Pasarela e integración de pagos en línea</li>
+                        <li>Panel de control autogestionable</li>
+                        <li>Optimización extrema de velocidad</li>
+                        <li>1 mes de soporte técnico premium</li>
+                    </ul>
+                    <a href="#contratacion" class="btn-secondary" onclick="selectPackage('elite')">Seleccionar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. DATOS DE PAGO Y RESERVACIÓN INTERACTIVA -->
+    <section id="contratacion" class="checkout">
+        <div class="container">
+            <div class="section-header">
+                <span>Flujo de Contratación</span>
+                <h2>Alta Presencia Digital</h2>
+            </div>
+            <div class="checkout-wrapper">
+                <div class="steps-indicator">
+                    <div class="step-dot active" id="dot-1">1</div>
+                    <div class="step-dot" id="dot-2">2</div>
+                    <div class="step-dot" id="dot-3">3</div>
+                    <div class="step-dot" id="dot-4">4</div>
+                </div>
+
+                <form id="premium-checkout-form" onsubmit="event.preventDefault();">
+                    <!-- Paso 1: Datos Personales -->
+                    <div class="step-content active" id="step-1">
+                        <h3>Identificación de la Marca</h3>
+                        <div class="form-group">
+                            <label>Nombre de Contacto</label>
+                            <input type="text" class="form-control" required placeholder="Ej. Alexander Vance">
+                        </div>
+                        <div class="form-group">
+                            <label>Correo Electrónico Corporativo</label>
+                            <input type="email" class="form-control" required placeholder="ejemplo@marca.com">
+                        </div>
+                    </div>
+
+                    <!-- Paso 2: Selección de Nivel -->
+                    <div class="step-content" id="step-2">
+                        <h3>Seleccione su Arquitectura</h3>
+                        <div class="package-selector">
+                            <label class="package-option" id="opt-starter">
+                                <div>
+                                    <span style="font-family: var(--font-serif); font-size: 1.2rem;">Starter</span>
+                                    <p style="font-size: 0.8rem; margin: 0;">Presencia Sólida Esencial</p>
+                                </div>
+                                <div class="gold-text">$4,999 MXN</div>
+                                <input type="radio" name="package_select" value="starter" onclick="updateSelectionVisual('starter')">
+                            </label>
+                            <label class="package-option" id="opt-pro">
+                                <div>
+                                    <span style="font-family: var(--font-serif); font-size: 1.2rem;">Pro — Automatización</span>
+                                </div>
+                                <div class="gold-text">$9,000 MXN</div>
+                                <input type="radio" name="package_select" value="pro" onclick="updateSelectionVisual('pro')">
+                            </label>
+                            <label class="package-option" id="opt-elite">
+                                <div>
+                                    <span style="font-family: var(--font-serif); font-size: 1.2rem;">Elite — Inmersión Global</span>
+                                </div>
+                                <div class="gold-text">$15,000 MXN</div>
+                                <input type="radio" name="package_select" value="elite" onclick="updateSelectionVisual('elite')">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3: Detalles del Negocio -->
+                    <div class="step-content" id="step-3">
+                        <h3>Visión del Proyecto</h3>
+                        <div class="form-group">
+                            <label>Describa la esencia de su negocio u objetivos</label>
+                            <textarea class="form-control" rows="4" placeholder="Compártanos su visión comercial..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Paso 4: Pago Seguro -->
+                    <div class="step-content" id="step-4">
+                        <h3>Esquema Financiero y Resguardo</h3>
+                        <p style="text-align: center; margin-bottom: 2rem;">Estructura de inversión diferida: <strong>50% al inicio</strong> para apertura del proyecto y <strong>50% restante</strong> contra entrega definitiva.</p>
+                        
+                        <div class="payment-methods">
+                            <!-- Integración Simulada de Botón PayPal Container -->
+                            <a href="#" class="paypal-placeholder-btn" onclick="alert('Redireccionando de manera segura a la pasarela cifrada de PayPal...');">
+                                Pagar Anticipo con PayPal
+                            </a>
+                            <p style="font-size: 0.8rem; margin-bottom: 1.5rem;">O liquide de forma directa mediante enlaces de pago cifrados para Tarjetas de Crédito / Débito o transferencia bancaria SPEI.</p>
+                        </div>
+
+                        <div class="confidentiality-note">
+                            "Tu pago es procesado de forma segura. ZAYDE nunca almacena datos de tu tarjeta."
+                        </div>
+                    </div>
+
+                    <!-- Navegación interna del formulario -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn-secondary" id="prev-btn" onclick="changeStep(-1)" style="display: none;">Regresar</button>
+                        <button type="button" class="btn-premium" id="next-btn" onclick="changeStep(1)" style="margin-left: auto;">Continuar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <span>Inquietudes Frecuentes</span>
+                <h2>Resolución de Dudas Editoriales</h2>
+            </div>
+            <div class="faq-wrapper">
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">¿Cuánto tiempo tarda mi sitio en estar listo? <span>+</span></button>
+                    <div class="faq-content">
+                        <p>El plan Starter se entrega en un margen de 5 a 7 días hábiles; el esquema Pro requiere de 7 a 12 días hábiles y la configuración del plan Elite conlleva de 15 a 20 días hábiles, determinados a partir de la entrega formal de materiales por parte del cliente.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">¿El dominio incluido en Pro y Elite es permanente? <span>+</span></button>
+                    <div class="faq-content">
+                        <p>El dominio internacional está completamente cubierto por los primeros 12 meses de operación. Las renovaciones anuales posteriores se gestionan con transparencia directamente ante el registrador correspondiente mediante notificaciones de cortesía.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">¿Puedo solicitar cambios después de la entrega? <span>+</span></button>
+                    <div class="faq-content">
+                        <p>Sí, incluimos de manera estricta 2 rondas completas de revisión técnica y estética sin costo extra dentro del periodo establecido. Adicionalmente, los clientes con estatus Elite gozan de 1 mes completo de soporte técnico premium post-entrega.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">¿Necesito fotografías profesionales para comenzar? <span>+</span></button>
+                    <div class="faq-content">
+                        <p>No es un requisito restrictivo. Nuestro equipo puede seleccionar e integrar imágenes de stock de alta gama internacional adaptadas finamente a la estética del sector, u optimizar los recursos visuales actuales con los que cuente su firma.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">¿Cómo funciona el esquema de pago? <span>+</span></button>
+                    <div class="faq-content">
+                        <p>Operamos bajo un esquema de certidumbre comercial mutua: se efectúa un 50% de anticipo de inversión para dar banderazo inicial al proceso de desarrollo y diseño, y el 50% restante se liquida formalmente al validar la plataforma funcional lista para producción.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger" onclick="toggleFaq(this)">¿Puedo escalar a un plan superior en el futuro? <span>+</span></button>
+                    <div class="faq-content">
+                        <p>Absolutamente. Toda la arquitectura modular implementada por ZAYDE permite iniciar en una versión Starter y migrar fluidamente hacia estructuras Pro o Elite cubriendo de forma transparente la diferencia de cotización y los alcances técnicos extras.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CIERRE DE MARCA Y FOOTER -->
+    <footer>
+        <div class="container footer-cta">
+            <h2>Consolide su Prestigio Comercial</h2>
+            <p>Dé el paso definitivo hacia un ecosistema digital imponente y sofisticado.</p>
+            <a href="#contratacion" class="btn-premium">Reservar Mi Sitio Web</a>
+            <a href="tel:3332539967" class="contact-phone">33 3253 9967</a>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ZAYDE — PRESENCIA DIGITAL DE ALTO IMPACTO. TODOS LOS DERECHOS RESERVADOS.
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE INTERACCIÓN PREMIUM -->
+    <script>
+        // Acordeón FAQ
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Cerrar otros abiertos para mantener limpieza
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Lógica de Pasarela Multi-Pasos
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function changeStep(direction) {
+            // Validación básica de campos requeridos antes de avanzar el paso 1
+            if (direction === 1 && currentStep === 1) {
+                const inputs = document.getElementById('step-1').querySelectorAll('input');
+                let valid = true;
+                inputs.forEach(i => { if(!i.checkValidity()) { i.reportValidity(); valid = false; } });
+                if (!valid) return;
+            }
+
+            // Ocultar paso actual
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            document.getElementById(`dot-${currentStep}`).classList.remove('active');
+
+            currentStep += direction;
+
+            // Mostrar nuevo paso
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            document.getElementById(`dot-${currentStep}`).classList.add('active');
+
+            // Ajustar visibilidad de botones de control
+            document.getElementById('prev-btn').style.display = currentStep === 1 ? 'none' : 'block';
+            if (currentStep === totalSteps) {
+                document.getElementById('next-btn').style.display = 'none';
+            } else {
+                document.getElementById('next-btn').style.display = 'block';
+                document.getElementById('next-btn').innerText = 'Continuar';
+            }
+        }
+
+        // Selección automatizada desde tarjetas de precios
+        function selectPackage(packageId) {
+            const radio = document.querySelector(`input[value="${packageId}"]`);
+            if (radio) {
+                radio.checked = true;
+                updateSelectionVisual(packageId);
+            }
+            
+            // Forzar navegación al paso 2 del formulario interactivo
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            document.getElementById(`dot-${currentStep}`).classList.remove('active');
+            currentStep = 2;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            document.getElementById(`dot-${currentStep}`).classList.add('active');
+            document.getElementById('prev-btn').style.display = 'block';
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function updateSelectionVisual(packageId) {
+            document.querySelectorAll('.package-option').forEach(el => el.classList.remove('selected'));
+            document.getElementById(`opt-${packageId}`).classList.add('selected');
+        }
+    </script>
+</body>
+</html>
+
+```
